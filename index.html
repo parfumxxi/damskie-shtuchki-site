@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дамские штучки · Семейная система порядка</title>
+<style>
+  :root { --bg:#fbf7ef; --paper:#fffdf9; --wine:#7a2e2e; --wine-soft:#a85a5a; --ink:#4a3a3a; --muted:#9a8a7a; --line:#d8c3a5; --accent:#c9a98a; }
+  * { box-sizing:border-box; }
+  body { font-family:Georgia,"Times New Roman",serif; background:var(--bg); color:var(--ink); margin:0; padding:20px; line-height:1.5; }
+  .wrap { max-width:980px; margin:0 auto; }
+  .topline { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--wine-soft); margin-bottom:6px; text-align:center; }
+  h1 { font-size:28px; letter-spacing:2px; text-transform:uppercase; color:var(--wine); margin:0 0 6px; text-align:center; }
+  .sub { font-style:italic; color:var(--muted); text-align:center; margin-bottom:24px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  @media(max-width:800px){ .cards{grid-template-columns:1fr;} }
+  .card { background:var(--paper); border:2px solid var(--accent); border-radius:18px; padding:18px 20px; display:flex; flex-direction:column; }
+  .card h2 { font-size:16px; text-transform:uppercase; letter-spacing:1px; color:var(--wine); margin:0 0 8px; }
+  .card p { font-size:14px; margin:0 0 12px; flex:1; }
+  .card .btn { display:inline-block; text-align:center; text-decoration:none; font-weight:700; color:var(--wine); border:2px solid var(--accent); border-radius:12px; padding:9px 14px; background:#f3e4d0; }
+  .card .btn:hover { background:#ecd9bf; }
+  .badge { display:inline-block; font-size:10px; text-transform:uppercase; letter-spacing:1px; color:#8a6a2a; background:#fff3d6; border:1px solid #f0d58a; border-radius:6px; padding:2px 6px; margin-bottom:8px; }
+  .footer { margin-top:28px; text-align:center; font-size:11px; color:var(--muted); letter-spacing:1px; border-top:1px dashed var(--line); padding-top:12px; }
+  .footer strong { color:var(--wine); letter-spacing:1.5px; }
+  .logo { display:flex; flex-direction:column; align-items:center; gap:4px; margin-bottom:10px; }
+  .logo img { max-width:160px; max-height:130px; border-radius:12px; border:1px solid var(--line); background:#fff; padding:4px; }
+  .logo-fallback { font-family:"Segoe Script","Comic Sans MS",Georgia,cursive; font-size:20px; color:#4a2a2a; letter-spacing:1px; border-bottom:2px solid var(--accent); padding-bottom:2px; }
+  .logo-caption { font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">
+    <img src="logo.png" alt="#FikaИДела" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+    <div class="logo-fallback" style="display:none;">#FikaИДела</div>
+    <div class="logo-caption">планы, дела и забота друг о друге</div>
+  </div>
+
+  <div class="topline">Дамские штучки · семейная система порядка</div>
+  <h1>Семейная система порядка</h1>
+  <div class="sub">Планы, дела и забота друг о друге — в одном месте</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="badge">бесплатно</div>
+      <h2>Семейное меню</h2>
+      <p>Генератор меню на 5 дней: учитывает любимые блюда всех членов семьи, тип меню и список продуктов.</p>
+      <a class="btn" href="меню/">Открыть меню →</a>
+    </div>
+
+    <div class="card">
+      <div class="badge">комплект</div>
+      <h2>Семейный устав</h2>
+      <p>Правила, обязанности и договорённости для всей семьи. Чтобы дома было спокойно и без споров.</p>
+      <a class="btn" href="устав/">Посмотреть комплект →</a>
+    </div>
+
+    <div class="card">
+      <div class="badge">скоро</div>
+      <h2>Осознанная мама</h2>
+      <p>Система заботы о себе и о семье без выгорания. Скоро.</p>
+      <a class="btn" href="#">Скоро →</a>
+    </div>
+  </div>
+
+  <div class="footer"><strong>ДАМСКИЕ ШТУЧКИ · ПЛАНЫ, ДЕЛА И ЗАБОТА ДРУГ О ДРУГЕ</strong></div>
+</div>
+</body>
+</html>

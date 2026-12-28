@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дамские штучки · Семейное меню</title>
+<style>
+  :root {
+    --bg: #fbf7ef; --paper: #fffdf9; --wine: #7a2e2e; --wine-soft: #a85a5a;
+    --ink: #4a3a3a; --muted: #9a8a7a; --line: #d8c3a5; --accent: #c9a98a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--bg); color: var(--ink); margin: 0; padding: 20px; line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .sheet {
+    background: var(--paper); border: 2px solid var(--accent); border-radius: 20px;
+    padding: 24px 28px; box-shadow: 0 4px 18px rgba(122,46,46,0.06);
+  }
+  .topline { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine-soft); margin-bottom: 6px; }
+  .header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+  .header-text { flex: 1; min-width: 240px; }
+  h1 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine); margin: 0 0 4px; }
+  .sub { font-style: italic; color: var(--muted); margin-bottom: 6px; font-size: 14px; }
+  .logo { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .logo img { max-width: 190px; max-height: 150px; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 4px; }
+  .logo-fallback { font-family: "Segoe Script", "Comic Sans MS", Georgia, cursive; font-size: 22px; color: #4a2a2a; letter-spacing: 1px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .logo-caption { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+  h2.section { font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--wine); margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+  button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 12px; border: 2px solid var(--accent); background: #fff; color: var(--wine); cursor: pointer; transition: 0.15s; }
+  button:hover { background: #f7efe2; }
+  button.primary { background: #f3e4d0; }
+  button.primary:hover { background: #ecd9bf; }
+  button.ghost { border-color: var(--line); color: var(--muted); font-weight: 500; }
+  button.small { font-size: 12px; padding: 5px 10px; border-radius: 9px; }
+  input, select, textarea { font-family: inherit; font-size: 14px; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 9px; width: 100%; }
+  label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .toolbar .spacer { flex: 1; }
+
+  .member { border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; background: #fff; }
+  .member-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .member-head input.name { max-width: 220px; font-weight: 700; color: var(--wine); font-size: 15px; }
+  .member-head .remove { margin-left: auto; }
+  .cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 800px) { .cats { grid-template-columns: 1fr; } }
+  .cat-block { border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; background: #fffdf9; }
+  .cat-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--wine-soft); margin-bottom: 6px; }
+  .dish-row { display: grid; grid-template-columns: 1fr 1fr 0.8fr auto; gap: 6px; margin-bottom: 6px; align-items: start; }
+  @media (max-width: 700px) { .dish-row { grid-template-columns: 1fr; } }
+  .dish-row .remove { align-self: start; }
+
+  .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (max-width: 800px) { .controls { grid-template-columns: 1fr 1fr; } }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .day-card { border-radius: 14px; border: 2px solid var(--accent); background: #fffdf9; padding: 10px 12px; }
+  .day-card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--wine); margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px dashed var(--line); }
+  .meal { margin-bottom: 8px; }
+  .meal .cat { font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+  .meal .dish { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .meal .who { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .meal select { margin-top: 3px; font-size: 12px; padding: 4px 6px; }
+
+  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; font-size: 13px; }
+  @media (max-width: 700px) { .products { grid-template-columns: 1fr; } }
+  .products .group { break-inside: avoid; }
+  .products .group h3 { font-size: 12px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; letter-spacing: 0.5px; }
+  .products ul { margin: 0 0 10px; padding-left: 18px; }
+  .products li { margin: 2px 0; }
+  .products .qty { font-weight: 700; color: var(--wine); }
+  .products .raw { color: var(--muted); font-size: 12px; }
+
+  .hearts { color: var(--wine-soft); letter-spacing: 4px; font-size: 14px; }
+  .footer { margin-top: 22px; text-align: center; font-size: 11px; color: var(--muted); letter-spacing: 1px; border-top: 1px dashed var(--line); padding-top: 10px; }
+  .footer strong { color: var(--wine); letter-spacing: 1.5px; }
+  .hidden { display: none; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--wine); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; opacity: 0; transition: 0.3s; pointer-events: none; z-index: 99; }
+  .toast.show { opacity: 1; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .controls, .no-print { display: none !important; }
+    .sheet { border: none; box-shadow: none; padding: 0; }
+    .wrap { max-width: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= СТРАНИЦА 1 ================= -->
+  <div id="pageEdit" class="sheet">
+    <div class="topline">Дамские штучки · семейная система порядка</div>
+    <div class="header-row">
+      <div class="header-text">
+        <h1>Любимые блюда семьи</h1>
+        <div class="sub">Заполните имена и блюда. В поле «состав» укажите рецепт на 1 порцию (например: «картофель 150, мясо 100, лук 50») — тогда список продуктов будет точным. В поле «теги» можно указать: мясо, рыба, молочка, яйца, майонез, мёд, постное, веганское, лёгкое, праздничное. Если оставить пустым — система определит сама.</div>
+      </div>
+      <div class="logo">
+        <img src="../logo.png" alt="#FikaИДела" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="logo-fallback" style="display:none;">#FikaИДела</div>
+        <div class="logo-caption">планы, дела и забота друг о друге</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="primary" onclick="addMember()">+ Добавить члена семьи</button>
+      <button class="ghost" onclick="resetAll()">Сбросить всё</button>
+      <div class="spacer"></div>
+      <button class="primary" onclick="saveAndGo()">Сохранить и перейти к меню →</button>
+    </div>
+
+    <div id="members"></div>
+
+    <div class="note">Данные хранятся в вашем браузере. Если меняются вкусы или добавляется новый член семьи — отредактируйте и снова нажмите «Сохранить».</div>
+
+    <div style="margin-top:18px; padding:14px 16px; border:1.5px dashed var(--line); border-radius:14px; background:#fffdf9; font-size:13px; line-height:1.5;">
+      <strong style="color:var(--wine);">Меню собрано? Дальше — устав.</strong><br>
+      Чтобы дома было спокойно и без споров, посмотрите комплект <b>«Семейный устав»</b> — правила, обязанности и договорённости для всей семьи.<br>
+      <a href="../ustav/" target="_blank" style="color:var(--wine); font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent);">Посмотреть комплект →</a>
+    </div>
+
+    <div class="footer"><span class="hearts">♡ ♡ ♡</span><br><strong>ДАМСКИЕ ШТУЧКИ · ПЛАНЫ, ДЕЛА И ЗАБОТА ДРУГ О ДРУГЕ</strong></div>
+  </div>
+
+  <!-- ================= СТРАНИЦА 2 ================= -->
+  <div id="pageMenu" class="sheet hidden">
+    <div class="topline">Дамские штучки · семейная система порядка</div>
+    <div class="header-row">
+      <div class="header-text">
+        <h1>Семейное меню</h1>
+        <div class="sub">Выберите параметры и нажмите «Собрать меню». Блюда не повторяются; тип меню фильтрует блюда по тегам.</div>
+      </div>
+      <div class="logo">
+        <img src="../logo.png" alt="#FikaИДела" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="logo-fallback" style="display:none;">#FikaИДела</div>
+        <div class="logo-caption">#FikaИДела</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div><label>На сколько дней</label><input id="daysInput" type="number" min="1" max="14" value="5"></div>
+      <div><label>Для кого</label><select id="whoSelect"></select></div>
+      <div>
+        <label>Тип меню</label>
+        <select id="typeSelect">
+          <option value="обычное">Обычное</option>
+          <option value="постное">Постное</option>
+          <option value="веганское">Веганское</option>
+          <option value="лёгкое">Лёгкое / диетическое</option>
+          <option value="праздничное">Праздничное</option>
+        </select>
+      </div>
+      <div><label>Порций</label><input id="portionsInput" type="number" min="1" max="20" value="5"></div>
+    </div>
+
+    <div class="toolbar">
+      <button class="primary" onclick="buildMenu()">Собрать меню ♡</button>
+      <button class="ghost" onclick="window.print()">Печать / Сохранить PDF</button>
+      <button class="ghost" onclick="showEdit()">← Изменить любимые блюда</button>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+
+    <h2 class="section">Список продуктов</h2>
+    <div id="products" class="products"></div>
+
+    <div class="note">Граммовки пересчитаны на указанное число порций. Если у блюда не указан состав — стоит пометка «уточнить».</div>
+
+    <div style="margin-top:16px; text-align:center; font-size:13px; color:var(--wine); line-height:1.5;">
+      Меню готово ♡ А чтобы порядок в доме был не только в тарелках — загляните в <b>«Семейный устав»</b>:
+      <a href="../ustav/" target="_blank" style="color:var(--wine); font-weight:700; text-decoration:none; border-bottom:2px solid var(--accent);">перейти →</a>
+    </div>
+
+    <div class="footer"><span class="hearts">♡ ♡ ♡</span><br><strong>СЕМЕЙНОЕ МЕНЮ · ЛИЧНЫЙ ДОКУМЕНТ</strong></div>
+  </div>
+
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================== ПУСТЫЕ ДАННЫЕ ДЛЯ ПОЛЬЗОВАТЕЛЯ ================== */
+const CATS = ["завтрак", "обед", "ужин", "салат", "десерт", "дополнительно"];
+const CAT_LABELS = { "завтрак": "Завтрак", "обед": "Обед", "ужин": "Ужин", "салат": "Салат", "десерт": "Десерт", "дополнительно": "Дополнительно" };
+
+const DEFAULT_DATA = [
+  { name: "Член семьи 1", dishes: {
+    "завтрак": [{name:"", recipe:"", tags:""}],
+    "обед": [{name:"", recipe:"", tags:""}],
+    "ужин": [{name:"", recipe:"", tags:""}],
+    "салат": [{name:"", recipe:"", tags:""}],
+    "десерт": [{name:"", recipe:"", tags:""}],
+    "дополнительно": [{name:"", recipe:"", tags:""}]
+  }},
+  { name: "Член семьи 2", dishes: {
+    "завтрак": [{name:"", recipe:"", tags:""}],
+    "обед": [{name:"", recipe:"", tags:""}],
+    "ужин": [{name:"", recipe:"", tags:""}],
+    "салат": [{name:"", recipe:"", tags:""}],
+    "десерт": [{name:"", recipe:"", tags:""}],
+    "дополнительно": [{name:"", recipe:"", tags:""}]
+  }}
+];
+
+let data = loadData();
+function loadData() {
+  try { const raw = localStorage.getItem("damske_menu_data_public_v1"); if (raw) return JSON.parse(raw); } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+function saveData() { localStorage.setItem("damske_menu_data_public_v1", JSON.stringify(data)); }
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); }
+
+/* ================== АВТО-ТЕГИ ================== */
+const MEAT = ["мясо","курица","фарш","свинина","говядина","колбаса","сосиска","бекон","ветчина","котлет","гуляш","шашлык","плов","лазанья"];
+const FISH = ["рыба","селедка","сельдь","краб","суши","лосось","тунец","икра"];
+const DAIRY = ["молоко","творог","сметана","сыр","масло сливочное","сливки","кефир","йогурт","фета","пармезан"];
+const HONEY = ["мёд","мед"];
+const EGGS = ["яйца","яйцо","яичница","омлет","сырники","запеканка","шарлотка","блины","оладьи","деруны"];
+const MAYO = ["майонез","оливье","селедка под шубой","крабовый","цезарь"];
+const HEAVY = ["жарен","французски","майонез","сливки","бекон","колбаса","сосиска","картофельное пюре"];
+const FESTIVE = ["ватрушка","сметанник","муравейник","пряник","пирог","пирожное","торт","суши","лазанья","цезарь","оливье"];
+
+function autoTags(dish) {
+  const t = (dish.name + " " + (dish.recipe||"")).toLowerCase();
+  const tags = new Set();
+  if (MEAT.some(w => t.includes(w))) tags.add("мясо");
+  if (FISH.some(w => t.includes(w))) tags.add("рыба");
+  if (DAIRY.some(w => t.includes(w))) tags.add("молочка");
+  if (HONEY.some(w => t.includes(w))) tags.add("мёд");
+  if (EGGS.some(w => t.includes(w))) tags.add("яйца");
+  if (MAYO.some(w => t.includes(w))) tags.add("майонез");
+  if (HEAVY.some(w => t.includes(w))) tags.add("тяжёлое");
+  if (FESTIVE.some(w => t.includes(w))) tags.add("праздничное");
+  if (!tags.has("мясо") && !tags.has("рыба") && !tags.has("молочка") && !tags.has("яйца") && !tags.has("майонез")) tags.add("постное");
+  if (!tags.has("мясо") && !tags.has("рыба") && !tags.has("молочка") && !tags.has("яйца") && !tags.has("майонез") && !tags.has("мёд")) tags.add("веганское");
+  if (!tags.has("мясо") && !tags.has("майонез") && !tags.has("тяжёлое") && !tags.has("рыба")) tags.add("лёгкое");
+  return Array.from(tags).join(", ");
+}
+
+function getTags(dish) {
+  if (dish.tags && dish.tags.trim()) return dish.tags.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+  return autoTags(dish).split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+}
+
+/* ================== СТРАНИЦА 1 ================== */
+function renderMembers() {
+  const box = document.getElementById("members");
+  box.innerHTML = "";
+  data.forEach((member, mi) => {
+    const div = document.createElement("div");
+    div.className = "member";
+    div.innerHTML = `
+      <div class="member-head">
+        <input class="name" value="${escapeHtml(member.name)}" placeholder="Имя" onchange="data[${mi}].name=this.value">
+        <button class="small remove" onclick="removeMember(${mi})">удалить</button>
+      </div>
+      <div class="cats" id="cats-${mi}"></div>
+    `;
+    box.appendChild(div);
+    const catsBox = div.querySelector(`#cats-${mi}`);
+    CATS.forEach(cat => {
+      const catDiv = document.createElement("div");
+      catDiv.className = "cat-block";
+      catDiv.innerHTML = `<div class="cat-title">${CAT_LABELS[cat]}</div><div class="dishes" id="dishes-${mi}-${cat}"></div>
+        <button class="small" onclick="addDish(${mi},'${cat}')">+ блюдо</button>`;
+      catsBox.appendChild(catDiv);
+      const dishesBox = catDiv.querySelector(`#dishes-${mi}-${cat}`);
+      (member.dishes[cat] || []).forEach((dish, di) => {
+        const row = document.createElement("div");
+        row.className = "dish-row";
+        row.innerHTML = `
+          <input placeholder="Название блюда" value="${escapeHtml(dish.name)}" onchange="data[${mi}].dishes['${cat}'][${di}].name=this.value">
+          <input placeholder="Состав / рецепт (на 1 порцию)" value="${escapeHtml(dish.recipe||"")}" onchange="data[${mi}].dishes['${cat}'][${di}].recipe=this.value">
+          <input placeholder="теги: мясо, молочка..." value="${escapeHtml(dish.tags||"")}" title="Авто: ${escapeHtml(autoTags(dish))}" onchange="data[${mi}].dishes['${cat}'][${di}].tags=this.value">
+          <button class="small remove" onclick="removeDish(${mi},'${cat}',${di})">×</button>
+        `;
+        dishesBox.appendChild(row);
+      });
+    });
+  });
+}
+function escapeHtml(s) { return (s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function addMember() { data.push({ name: "Член семьи", dishes: Object.fromEntries(CATS.map(c => [c, [{ name:"", recipe:"", tags:"" }]])) }); renderMembers(); }
+function removeMember(mi) { if (!confirm("Удалить этого члена семьи?")) return; data.splice(mi, 1); renderMembers(); }
+function addDish(mi, cat) { if (!data[mi].dishes[cat]) data[mi].dishes[cat] = []; data[mi].dishes[cat].push({ name: "", recipe: "", tags: "" }); renderMembers(); }
+function removeDish(mi, cat, di) { data[mi].dishes[cat].splice(di, 1); renderMembers(); }
+function resetAll() { if (!confirm("Сбросить все данные?")) return; data = JSON.parse(JSON.stringify(DEFAULT_DATA)); saveData(); renderMembers(); toast("Сброшено"); }
+function saveAndGo() { saveData(); showMenu(); toast("Сохранено ♡"); }
+
+function showEdit() { document.getElementById("pageEdit").classList.remove("hidden"); document.getElementById("pageMenu").classList.add("hidden"); }
+function showMenu() { document.getElementById("pageEdit").classList.add("hidden"); document.getElementById("pageMenu").classList.remove("hidden"); fillWhoSelect(); }
+
+function fillWhoSelect() {
+  const sel = document.getElementById("whoSelect");
+  const cur = sel.value;
+  sel.innerHTML = `<option value="all">Вся семья</option>` + data.map((m, i) => `<option value="${i}">${escapeHtml(m.name)}</option>`).join("");
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+
+/* ================== ГЕНЕРАЦИЯ ================== */
+let currentMenu = null;
+
+function buildIndex(filterMembers) {
+  const idx = {};
+  data.forEach((m, mi) => {
+    if (filterMembers && !filterMembers.includes(mi)) return;
+    CATS.forEach(cat => {
+      (m.dishes[cat] || []).forEach(d => {
+        const name = d.name.trim();
+        if (!name) return;
+        if (!idx[name]) idx[name] = { who: new Set(), cats: new Set(), recipe: d.recipe || "", tags: new Set(), members: new Set() };
+        idx[name].who.add(m.name);
+        idx[name].cats.add(cat);
+        idx[name].members.add(mi);
+        if (d.recipe) idx[name].recipe = d.recipe;
+        getTags(d).forEach(t => idx[name].tags.add(t));
+      });
+    });
+  });
+  return idx;
+}
+
+function allowedByType(tags, type) {
+  const has = (...arr) => arr.some(a => tags.has(a));
+  if (type === "постное") return !has("мясо", "рыба", "молочка", "яйца", "майонез");
+  if (type === "веганское") return !has("мясо", "рыба", "молочка", "яйца", "майонез", "мёд");
+  if (type === "лёгкое") return !has("мясо", "рыба", "майонез", "тяжёлое", "колбаса", "сосиска", "бекон", "сливки");
+  if (type === "праздничное") return tags.has("праздничное") || !has("тяжёлое");
+  return true;
+}
+
+function buildMenu() {
+  saveData();
+  const days = Math.max(1, Math.min(14, parseInt(document.getElementById("daysInput").value) || 5));
+  const whoVal = document.getElementById("whoSelect").value;
+  const type = document.getElementById("typeSelect").value;
+  const portions = Math.max(1, Math.min(20, parseInt(document.getElementById("portionsInput").value) || 5));
+
+  let filterMembers = null;
+  if (whoVal !== "all") filterMembers = [parseInt(whoVal)];
+
+  const idx = buildIndex(filterMembers);
+  const allDishes = Object.keys(idx);
+  if (allDishes.length === 0) { toast("Сначала заполните хотя бы одно блюдо"); return; }
+
+  let allowed = allDishes.filter(d => allowedByType(idx[d].tags, type));
+  if (allowed.length === 0) { toast("Для типа «" + type + "» не нашлось блюд — показываю все"); allowed = allDishes; }
+
+  const usedGlobal = new Set();
+  const menu = [];
+
+  for (let day = 0; day < days; day++) {
+    const dishes = {};
+    const usedToday = new Set();
+    ["завтрак", "обед", "ужин", "салат", "десерт"].forEach(cat => {
+      let candidates = allowed.filter(d => idx[d].cats.has(cat) && !usedGlobal.has(d) && !usedToday.has(d));
+      if (candidates.length === 0) candidates = allowed.filter(d => idx[d].cats.has("дополнительно") && !usedGlobal.has(d) && !usedToday.has(d));
+      if (candidates.length === 0) candidates = allowed.filter(d => idx[d].cats.has(cat) && !usedGlobal.has(d));
+      if (candidates.length === 0) candidates = allowed.filter(d => idx[d].cats.has(cat));
+      if (candidates.length === 0) candidates = allDishes.filter(d => idx[d].cats.has(cat));
+      if (candidates.length === 0) { dishes[cat] = "—"; return; }
+      candidates.sort((a, b) => idx[b].who.size - idx[a].who.size);
+      const top = candidates.slice(0, Math.min(4, candidates.length));
+      const chosen = top[Math.floor(Math.random() * top.length)];
+      dishes[cat] = chosen;
+      usedGlobal.add(chosen);
+      usedToday.add(chosen);
+    });
+    menu.push({ dishes });
+  }
+
+  currentMenu = { menu, portions, idx, type };
+  renderMenu();
+  renderProducts();
+}
+
+function renderMenu() {
+  const grid = document.getElementById("menuGrid");
+  grid.innerHTML = "";
+  const { menu, portions, idx } = currentMenu;
+  menu.forEach((day, i) => {
+    const card = document.createElement("div");
+    card.className = "day-card";
+    let html = `<h3>День ${i + 1} · на ${portions} порц.</h3>`;
+    ["завтрак", "обед", "ужин", "салат", "десерт"].forEach(cat => {
+      const dish = day.dishes[cat];
+      if (dish === "—") {
+        html += `<div class="meal"><div class="cat">${CAT_LABELS[cat]}</div><div class="dish">—</div></div>`;
+        return;
+      }
+      const who = Array.from(idx[dish].who).join(", ");
+      const options = Object.keys(idx).filter(d => idx[d].cats.has(cat) || idx[d].cats.has("дополнительно"));
+      const selOptions = options.map(d => `<option value="${escapeHtml(d)}" ${d===dish?"selected":""}>${escapeHtml(d)}</option>`).join("");
+      html += `<div class="meal">
+        <div class="cat">${CAT_LABELS[cat]}</div>
+        <div class="dish">${escapeHtml(dish)}</div>
+        <div class="who">любят: ${escapeHtml(who)}</div>
+        <select class="no-print" onchange="replaceDish(${i},'${cat}',this.value)">${selOptions}</select>
+      </div>`;
+    });
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+function replaceDish(dayIndex, cat, newDish) {
+  currentMenu.menu[dayIndex].dishes[cat] = newDish;
+  renderMenu();
+  renderProducts();
+}
+
+/* ================== ПРОДУКТЫ ================== */
+function parseRecipe(recipe) {
+  const out = [];
+  if (!recipe || !recipe.trim()) return out;
+  recipe.split(/[,;\n]+/).forEach(part => {
+    const t = part.trim();
+    if (!t) return;
+    const m = t.match(/^(.+?)\s+([\d.,]+)\s*(г|гр|кг|мл|л|шт|ч\.л\.|ст\.л\.|щепотка)?$/i);
+    if (m) out.push({ name: m[1].trim(), qty: parseFloat(m[2].replace(",", ".")), unit: m[3] || "г" });
+    else out.push({ name: t, qty: null, unit: "" });
+  });
+  return out;
+}
+
+function renderProducts() {
+  const { menu, portions, idx } = currentMenu;
+  const totals = {};
+  const unknown = [];
+
+  menu.forEach(day => {
+    ["завтрак", "обед", "ужин", "салат", "десерт"].forEach(cat => {
+      const dish = day.dishes[cat];
+      if (dish === "—") return;
+      const recipe = idx[dish].recipe;
+      if (!recipe) { if (!unknown.includes(dish)) unknown.push(dish); return; }
+      parseRecipe(recipe).forEach(it => {
+        if (it.qty == null) { if (!totals[it.name]) totals[it.name] = { qty: null, unit: "" }; }
+        else { if (!totals[it.name]) totals[it.name] = { qty: 0, unit: it.unit }; totals[it.name].qty += it.qty * portions; }
+      });
+    });
+  });
+
+  const groups = {
+    "Овощи и зелень": ["картофель", "морковь", "лук", "свекла", "капуста", "помидоры", "огурцы", "перец", "баклажаны", "грибы", "шампиньоны", "зелень", "салат", "чеснок"],
+    "Фрукты и ягоды": ["яблоки", "ягоды", "лимон"],
+    "Мясо, рыба, колбаса": ["мясо", "курица", "фарш", "рыба", "колбаса", "сосиски", "бекон", "селедка", "крабовые палочки"],
+    "Молочные продукты и яйца": ["молоко", "творог", "сметана", "сыр", "фета", "масло сливочное", "яйца", "сливки"],
+    "Крупы, макароны, мука": ["рис", "гречка", "овсянка", "манка", "кукурузная крупа", "горох", "мука", "макароны", "фунчоза", "сухарики", "хлеб", "лаваш", "печенье", "пряники"],
+    "Соусы, масла, специи": ["масло растительное", "масло оливковое", "майонез", "томатная паста", "соус", "уксус", "специи", "соль", "сахар", "какао", "сгущенка", "чай", "цикорий"],
+    "Прочее": ["маслины", "огурец соленый", "горошек", "кукуруза", "нори", "сок", "компот", "мята", "орехи"]
+  };
+
+  const grouped = {};
+  Object.keys(groups).forEach(g => grouped[g] = []);
+  const other = [];
+
+  Object.keys(totals).forEach(p => {
+    let found = false;
+    for (const [g, items] of Object.entries(groups)) {
+      if (items.some(i => p.toLowerCase().includes(i))) { grouped[g].push(p); found = true; break; }
+    }
+    if (!found) other.push(p);
+  });
+
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+  Object.entries(grouped).forEach(([g, items]) => {
+    if (items.length === 0) return;
+    const div = document.createElement("div");
+    div.className = "group";
+    div.innerHTML = `<h3>${g}</h3><ul>` + items.sort().map(p => {
+      const t = totals[p];
+      const q = t.qty != null ? `<span class="qty">${formatQty(t.qty, t.unit)}</span>` : `<span class="raw">уточнить</span>`;
+      return `<li>${escapeHtml(p)} — ${q}</li>`;
+    }).join("") + `</ul>`;
+    container.appendChild(div);
+  });
+  if (other.length) {
+    const div = document.createElement("div");
+    div.className = "group";
+    div.innerHTML = `<h3>Прочее</h3><ul>` + other.sort().map(p => {
+      const t = totals[p];
+      const q = t.qty != null ? `<span class="qty">${formatQty(t.qty, t.unit)}</span>` : `<span class="raw">уточнить</span>`;
+      return `<li>${escapeHtml(p)} — ${q}</li>`;
+    }).join("") + `</ul>`;
+    container.appendChild(div);
+  }
+  if (unknown.length) {
+    const div = document.createElement("div");
+    div.className = "group";
+    div.innerHTML = `<h3>Без состава (уточнить)</h3><ul>` + unknown.map(d => `<li>${escapeHtml(d)} <span class="raw">— состав уточнить</span></li>`).join("") + `</ul>`;
+    container.appendChild(div);
+  }
+}
+
+function formatQty(qty, unit) {
+  if (unit === "г" || unit === "гр") return qty >= 1000 ? (qty / 1000).toFixed(2).replace(/\.?0+$/, "") + " кг" : Math.round(qty) + " г";
+  if (unit === "мл") return qty >= 1000 ? (qty / 1000).toFixed(2).replace(/\.?0+$/, "") + " л" : Math.round(qty) + " мл";
+  if (unit === "шт") return Math.round(qty) + " шт";
+  return qty + " " + unit;
+}
+
+/* ================== СТАРТ ================== */
+renderMembers();
+</script>
+</body>
+</html>
