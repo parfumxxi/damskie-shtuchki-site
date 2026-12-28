@@ -8,72 +8,150 @@
   :root {
     --bg: #fbf7ef; --paper: #fffdf9; --wine: #7a2e2e; --wine-soft: #a85a5a;
     --ink: #4a3a3a; --muted: #9a8a7a; --line: #d8c3a5; --accent: #c9a98a;
+    --soft: #f3e4d0;
   }
   * { box-sizing: border-box; }
   body {
     font-family: Georgia, "Times New Roman", serif;
-    background: var(--bg); color: var(--ink); margin: 0; padding: 20px; line-height: 1.5;
+    background: var(--bg); color: var(--ink); margin: 0; padding: 20px; line-height: 1.55;
   }
-  .wrap { max-width: 760px; margin: 0 auto; }
+  .wrap { max-width: 860px; margin: 0 auto; }
   .sheet {
     background: var(--paper); border: 2px solid var(--accent); border-radius: 20px;
-    padding: 24px 28px; box-shadow: 0 4px 18px rgba(122,46,46,0.06);
+    padding: 26px 28px 22px; box-shadow: 0 4px 18px rgba(122,46,46,0.06);
   }
-  .topline { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine-soft); margin-bottom: 6px; }
-  h1 { font-size: 26px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine); margin: 0 0 6px; }
-  .sub { font-style: italic; color: var(--muted); margin-bottom: 18px; }
-  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--wine); margin: 20px 0 8px; padding-bottom: 5px; border-bottom: 1px dashed var(--line); }
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+  .header-text { flex: 1; min-width: 240px; }
+  .topline { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine-soft); margin-bottom: 4px; }
+  h1 { font-size: 28px; letter-spacing: 2px; text-transform: uppercase; color: var(--wine); margin: 0 0 4px; }
+  .sub { font-style: italic; color: var(--muted); font-size: 15px; }
+  .logo { flex-shrink: 0; text-align: center; }
+  .logo img { max-width: 130px; max-height: 110px; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 3px; }
+  .logo-fallback { font-family: "Segoe Script", "Comic Sans MS", Georgia, cursive; font-size: 18px; color: #4a2a2a; letter-spacing: 1px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .logo-caption { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+  .offer {
+    background: var(--soft); border: 1.5px dashed var(--accent); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 20px; font-size: 14px;
+  }
+  .offer strong { color: var(--wine); }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--wine); margin: 22px 0 10px; padding-bottom: 5px; border-bottom: 1px dashed var(--line); }
   ul { padding-left: 20px; margin: 0 0 12px; }
-  li { margin: 4px 0; }
-  .price { font-size: 20px; font-weight: 700; color: var(--wine); margin: 16px 0; }
+  li { margin: 5px 0; }
+  .values { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  @media (max-width: 700px) { .values { grid-template-columns: 1fr; } }
+  .value { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; font-size: 13.5px; }
+  .value .num { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: var(--wine); color: #fff; font-weight: 700; font-size: 13px; margin-right: 6px; }
+  .value strong { color: var(--wine); }
+  .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .two-cols { grid-template-columns: 1fr; } }
+  .box { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+  .box h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--wine); margin: 0 0 6px; }
+  .box ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .box li { margin: 3px 0; }
+  .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 14px; }
+  @media (max-width: 700px) { .quotes { grid-template-columns: 1fr; } }
+  .quote {
+    background: #fff; border-left: 4px solid var(--wine-soft); border-radius: 8px;
+    padding: 8px 12px; font-style: italic; font-size: 13.5px; color: var(--wine);
+  }
+  .price-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+  .price { font-size: 24px; font-weight: 700; color: var(--wine); }
+  .price small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
   .btn {
     display: inline-block; text-align: center; text-decoration: none;
     font-weight: 700; color: var(--wine); border: 2px solid var(--accent);
-    border-radius: 12px; padding: 11px 18px; background: #f3e4d0; font-size: 15px;
+    border-radius: 12px; padding: 12px 22px; background: var(--soft); font-size: 15px;
   }
   .btn:hover { background: #ecd9bf; }
-  .back { display: inline-block; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
+  .back { display: inline-block; margin-top: 16px; font-size: 13px; color: var(--muted); text-decoration: none; }
   .footer { margin-top: 22px; text-align: center; font-size: 11px; color: var(--muted); letter-spacing: 1px; border-top: 1px dashed var(--line); padding-top: 10px; }
   .footer strong { color: var(--wine); letter-spacing: 1.5px; }
-  .logo { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-bottom: 10px; }
-  .logo img { max-width: 160px; max-height: 130px; border-radius: 12px; border: 1px solid var(--line); background: #fff; padding: 4px; }
-  .logo-fallback { font-family: "Segoe Script", "Comic Sans MS", Georgia, cursive; font-size: 20px; color: #4a2a2a; letter-spacing: 1px; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-  .logo-caption { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .hearts { color: var(--wine-soft); letter-spacing: 4px; font-size: 14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="sheet">
-    <div class="logo">
-      <img src="../logo.png" alt="#FikaИДела" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-      <div class="logo-fallback" style="display:none;">#FikaИДела</div>
-      <div class="logo-caption">планы, дела и забота друг о друге</div>
+    <div class="header">
+      <div class="header-text">
+        <div class="topline">Дамские штучки · семейная система порядка</div>
+        <h1>Семейный устав</h1>
+        <div class="sub">Порядок в делах — порядок в жизни</div>
+      </div>
+      <div class="logo">
+        <img src="../logo.png" alt="#FikaИДела" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <div class="logo-fallback" style="display:none;">#FikaИДела</div>
+        <div class="logo-caption">#FikaИДела</div>
+      </div>
     </div>
-
-    <div class="topline">Дамские штучки · семейная система порядка</div>
-    <h1>Семейный устав</h1>
-    <div class="sub">Правила, обязанности и договорённости для всей семьи</div>
-
-    <h2>Что внутри</h2>
+    <div class="offer">
+      <strong>PDF-комплект для семей с детьми от 3 до 24 лет.</strong><br>
+      Устав · Карточки · Трекер · Календарь · Расписание · Список дел.<br>
+      7 PDF-файлов, готовых к печати — распечатайте, заламинируйте и заполняйте стираемым маркером.
+    </div>
+    <h2>Что мы продаём на самом деле</h2>
+    <p>Не просто набор из 7 PDF-файлов. Это <strong>система, которая снижает уровень хаоса и конфликтов в семье</strong> и помогает родителям вернуть себе спокойствие и ощущение контроля — не превращаясь в «плохого полицейского».</p>
+    <h2>В чём главная ценность</h2>
+    <div class="values">
+      <div class="value"><span class="num">1</span><strong>Готовое решение.</strong> Маме не нужно придумывать правила, формулировать последствия и рисовать таблички. Распечатали — и начали сегодня же.</div>
+      <div class="value"><span class="num">2</span><strong>Баланс строгости и тепла.</strong> Без «армейской» дисциплины и наказаний. Вместо этого — логичные последствия, уважение к границам и забота о чувствах.</div>
+      <div class="value"><span class="num">3</span><strong>Универсальность.</strong> Для семей с детьми от 3 до 24 лет, с одним ребёнком или несколькими, с мамой-одиночкой или полной семьёй.</div>
+      <div class="value"><span class="num">4</span><strong>Гибкость.</strong> Кто-то возьмёт полный устав на 5 страниц, кто-то — краткий список из 5 пунктов. Карточки — для дошкольника или для взрослого сына.</div>
+      <div class="value"><span class="num">5</span><strong>Эстетика Fika.</strong> Тепло и «по-домашнему». Это не казённая таблица, а вещь, которую приятно повесить на холодильник.</div>
+    </div>
+    <h2>Для кого это</h2>
+    <div class="two-cols">
+      <div class="box">
+        <h3>Наши покупатели</h3>
+        <ul>
+          <li>Мамы с детьми разного возраста, уставшие от ссор</li>
+          <li>Родители, которым не хватает системы и границ</li>
+          <li>Семьи с подростками или взрослыми детьми</li>
+          <li>Мамы-одиночки, которым нужна структура</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Кто точно не купит</h3>
+        <ul>
+          <li>Те, кто ищет «жёсткую дисциплину» и наказания</li>
+          <li>Те, кто не готов обсуждать правила с детьми</li>
+          <li>Те, кто ждёт «волшебную таблетку» без усилий</li>
+        </ul>
+      </div>
+    </div>
+    <h2>Что именно входит</h2>
     <ul>
-      <li>Правила уважения и личных границ</li>
-      <li>Обязанности каждого члена семьи</li>
-      <li>Зоны ответственности и уборка</li>
-      <li>Учёба, сон, гаджеты и экранное время</li>
-      <li>Финансы и бюджет</li>
-      <li>Последствия и договорённости</li>
-      <li>Лист подписей</li>
+      <li><strong>Семейный устав</strong> — полный и краткий: правила, обязанности, последствия, финансы, сон, гаджеты.</li>
+      <li><strong>Недельный трекер</strong> — для отслеживания привычек и дел каждого члена семьи.</li>
+      <li><strong>Недельное расписание</strong> — для планирования дел по дням недели.</li>
+      <li><strong>Карточки-напоминалки</strong> — для школьника, дошкольника и взрослого. Именные или универсальные.</li>
+      <li><strong>Календарь семьи</strong> — для планирования событий по всем членам семьи.</li>
+      <li><strong>Список дел на месяц</strong> — для общих задач и семейного совета.</li>
     </ul>
-
-    <h2>Кому подойдёт</h2>
-    <p>Семьям с детьми, где хочется меньше споров и больше ясности. Подходит для печати и заполнения от руки — или для ведения в электронном виде.</p>
-
-    <div class="price">Цена: уточняется</div>
-    <a class="btn" href="https://boosty.to/lidastar/posts/aca3a971-7f3d-40ff-9dd8-936bb0ec47ca?share=success_publish_link">Купить комплект →</a>
-
+    <p style="font-size:13px; color:var(--muted);">Всё в формате PDF, готово к печати: распечатайте, заламинируйте и заполняйте стираемым маркером.</p>
+    <h2>Почему это работает</h2>
+    <div class="quotes">
+      <div class="quote">«Меньше ссор — больше порядка»</div>
+      <div class="quote">«Готово к печати: распечатайте, заламинируйте и заполняйте маркером»</div>
+      <div class="quote">«Правила для всех — уют для каждого»</div>
+      <div class="quote">«Подходит для семей с детьми от 3 до 24 лет»</div>
+    </div>
+    <h2>Что вы получите</h2>
+    <ul>
+      <li>снизите уровень конфликтов;</li>
+      <li>выстроите границы без криков;</li>
+      <li>научите детей ответственности;</li>
+      <li>вернёте себе спокойствие и ощущение контроля.</li>
+    </ul>
+    <div class="price-row">
+      <div class="price">
+        990 ₽
+        <small>7 PDF-файлов · готово к печати · можно использовать сразу</small>
+      </div>
+      <a class="btn" href="https://boosty.to/lidastar/posts/aca3a971-7f3d-40ff-9dd8-936bb0ec47ca" target="_blank">Купить комплект →</a>
+    </div>
     <a class="back" href="../">← На главную</a>
-
-    <div class="footer"><strong>ДАМСКИЕ ШТУЧКИ · ПЛАНЫ, ДЕЛА И ЗАБОТА ДРУГ О ДРУГЕ</strong></div>
+    <div class="footer"><span class="hearts">♡ ♡ ♡</span><br><strong>ДАМСКИЕ ШТУЧКИ · ПЛАНЫ, ДЕЛА И ЗАБОТА ДРУГ О ДРУГЕ</strong></div>
   </div>
 </div>
 </body>
